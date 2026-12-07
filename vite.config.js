@@ -1,18 +1,34 @@
+/* global process */
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
 /*
- * BASE_PATH lets the same source build twice:
- *   production   ->  base '/'        (default)
- *   beta review  ->  base '/beta/'   (BASE_PATH=/beta/ npm run build)
- * Everything that references a file in /public resolves through
- * import.meta.env.BASE_URL, so the beta build loads ITS OWN assets.
+ * BASE_PATH lets the site be built for a sub-path (default '/'). Everything
+ * that references a file in /public resolves through import.meta.env.BASE_URL,
+ * so a sub-path build loads its own assets.
  */
 const base = process.env.BASE_PATH || '/'
 
+/*
+ * virtual:i18n-dicts - lazy loaders for the ENABLED languages only
+ * (VITE_LANGS). A language that is not enabled is not in the build at all,
+ * so unreviewed translations are never published.
+ */
+const LANGS = (process.env.VITE_LANGS || 'en').split(',').map(s => s.trim()).filter(l => l && l !== 'en')
+function i18nDicts() {
+  const id = 'virtual:i18n-dicts'
+  return {
+    name: 'i18n-dicts',
+    resolveId: (s) => (s === id ? '\0' + id : null),
+    load: (s) => s === '\0' + id
+      ? 'export default {' + LANGS.map(l => `${JSON.stringify(l)}: () => import(${JSON.stringify('/src/i18n/dict/' + l + '.json')})`).join(',') + '};'
+      : null,
+  }
+}
+
 export default defineConfig({
   base,
-  plugins: [react()],
+  plugins: [react(), i18nDicts()],
   build: {
     outDir: process.env.OUT_DIR || 'dist',
     sourcemap: false,

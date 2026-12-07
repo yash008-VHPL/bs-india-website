@@ -1,0 +1,155 @@
+/*
+ * Indic typefaces: Mukta (Devanagari - Hindi, Marathi), Mukta Mahee (Gurmukhi -
+ * Punjabi), Mukta Vaani (Gujarati). Ek Type, SIL Open Font License 1.1
+ * (public/fonts/Mukta-OFL.txt). Chosen by Yash, 2026-12-07 (option B).
+ *
+ * Each face is limited by unicode-range to its own script, so a browser only
+ * downloads one when the page actually contains that script: English pages
+ * fetch none of these files. Latin text on Indic pages (product names,
+ * Berg+Schmidt, numbers) stays in Inter because Inter is first in --font.
+ *
+ * size-adjust is applied per face. A descriptor cannot read a CSS variable,
+ * so the value is written out below; see INDIC_SIZE_ADJUST.
+ */
+@font-face {
+  font-family: 'Mukta'; font-style: normal; font-weight: 400; font-display: swap;
+  size-adjust: 110%;
+  src: url('/fonts/Mukta-Devanagari-400.woff2') format('woff2');
+  unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF;
+}
+@font-face {
+  font-family: 'Mukta'; font-style: normal; font-weight: 500; font-display: swap;
+  size-adjust: 110%;
+  src: url('/fonts/Mukta-Devanagari-500.woff2') format('woff2');
+  unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF;
+}
+@font-face {
+  font-family: 'Mukta'; font-style: normal; font-weight: 600; font-display: swap;
+  size-adjust: 110%;
+  src: url('/fonts/Mukta-Devanagari-600.woff2') format('woff2');
+  unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF;
+}
+@font-face {
+  font-family: 'Mukta'; font-style: normal; font-weight: 700; font-display: swap;
+  size-adjust: 110%;
+  src: url('/fonts/Mukta-Devanagari-700.woff2') format('woff2');
+  unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF;
+}
+@font-face {
+  font-family: 'Mukta'; font-style: normal; font-weight: 800; font-display: swap;
+  size-adjust: 110%;
+  src: url('/fonts/Mukta-Devanagari-800.woff2') format('woff2');
+  unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF;
+}
+@font-face {
+  font-family: 'Mukta Mahee'; font-style: normal; font-weight: 400; font-display: swap;
+  size-adjust: 110%;
+  src: url('/fonts/MuktaMahee-Gurmukhi-400.woff2') format('woff2');
+  unicode-range: U+0A01-0A76, U+200C-200D, U+25CC, U+262C, U+A830-A839;
+}
+@font-face {
+  font-family: 'Mukta Mahee'; font-style: normal; font-weight: 500; font-display: swap;
+  size-adjust: 110%;
+  src: url('/fonts/MuktaMahee-Gurmukhi-500.woff2') format('woff2');
+  unicode-range: U+0A01-0A76, U+200C-200D, U+25CC, U+262C, U+A830-A839;
+}
+@font-face {
+  font-family: 'Mukta Mahee'; font-style: normal; font-weight: 600; font-display: swap;
+  size-adjust: 110%;
+  src: url('/fonts/MuktaMahee-Gurmukhi-600.woff2') format('woff2');
+  unicode-range: U+0A01-0A76, U+200C-200D, U+25CC, U+262C, U+A830-A839;
+}
+@font-face {
+  font-family: 'Mukta Mahee'; font-style: normal; font-weight: 700; font-display: swap;
+  size-adjust: 110%;
+  src: url('/fonts/MuktaMahee-Gurmukhi-700.woff2') format('woff2');
+  unicode-range: U+0A01-0A76, U+200C-200D, U+25CC, U+262C, U+A830-A839;
+}
+@font-face {
+  font-family: 'Mukta Mahee'; font-style: normal; font-weight: 800; font-display: swap;
+  size-adjust: 110%;
+  src: url('/fonts/MuktaMahee-Gurmukhi-800.woff2') format('woff2');
+  unicode-range: U+0A01-0A76, U+200C-200D, U+25CC, U+262C, U+A830-A839;
+}
+@font-face {
+  font-family: 'Mukta Vaani'; font-style: normal; font-weight: 400; font-display: swap;
+  size-adjust: 110%;
+  src: url('/fonts/MuktaVaani-Gujarati-400.woff2') format('woff2');
+  unicode-range: U+0A80-0AFF, U+200C-200D, U+25CC, U+A830-A839;
+}
+@font-face {
+  font-family: 'Mukta Vaani'; font-style: normal; font-weight: 500; font-display: swap;
+  size-adjust: 110%;
+  src: url('/fonts/MuktaVaani-Gujarati-500.woff2') format('woff2');
+  unicode-range: U+0A80-0AFF, U+200C-200D, U+25CC, U+A830-A839;
+}
+@font-face {
+  font-family: 'Mukta Vaani'; font-style: normal; font-weight: 600; font-display: swap;
+  size-adjust: 110%;
+  src: url('/fonts/MuktaVaani-Gujarati-600.woff2') format('woff2');
+  unicode-range: U+0A80-0AFF, U+200C-200D, U+25CC, U+A830-A839;
+}
+@font-face {
+  font-family: 'Mukta Vaani'; font-style: normal; font-weight: 700; font-display: swap;
+  size-adjust: 110%;
+  src: url('/fonts/MuktaVaani-Gujarati-700.woff2') format('woff2');
+  unicode-range: U+0A80-0AFF, U+200C-200D, U+25CC, U+A830-A839;
+}
+@font-face {
+  font-family: 'Mukta Vaani'; font-style: normal; font-weight: 800; font-display: swap;
+  size-adjust: 110%;
+  src: url('/fonts/MuktaVaani-Gujarati-800.woff2') format('woff2');
+  unicode-range: U+0A80-0AFF, U+200C-200D, U+25CC, U+A830-A839;
+}
+
+/*
+ * Rules for every Indic-language page (html lang is set by the I18n provider).
+ *
+ * - letter-spacing breaks conjuncts and matras; text-transform has no meaning
+ *   in these scripts and would only uppercase stray Latin. Both are switched
+ *   off across the board.
+ * - Vowel signs stack above and below the line, so headings get more leading
+ *   than Inter's tight 1.18 or they clip.
+ * - The three-size scale is unchanged; size-adjust above makes the Indic
+ *   glyphs read at the same size as the Inter text beside them.
+ */
+html:is([lang="hi"], [lang="mr"], [lang="pa"], [lang="gu"]) {
+  --lh-h1: 1.4;
+  --lh-sub: 1.5;
+  --lh-body: 1.85;
+}
+html:is([lang="hi"], [lang="mr"], [lang="pa"], [lang="gu"]) * {
+  letter-spacing: normal !important;
+  text-transform: none !important;
+}
+
+/* Language switcher (top bar). */
+.lang-switch { display: inline-flex; gap: 10px; margin-left: 14px; }
+.lang-switch a { opacity: .75; padding: 12px 4px; margin: -12px 0; } /* bigger tap target, same layout */
+.lang-switch a.active { opacity: 1; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.lang-switch a:hover { opacity: 1; }
+
+/*
+ * Accent mark on Devanagari headings. The English offsets (index.css) are
+ * tuned to Inter capitals; Devanagari's headline bar sits lower in the em box,
+ * so with the same offsets the mark floated 4-5px further away than in
+ * English. Pixel-measured on every heading at 1280 and 390px (2026-12-07):
+ * these values bring the gap within 2px of the English pages.
+ * Centred headings (.bs-mark--center) have their own rule below.
+ */
+html:is([lang="hi"], [lang="mr"]) :is(.bs-mark, .bs-mark-green):not(.bs-mark--center)::before {
+  top: -0.24em;
+  left: -0.37em;
+}
+html:is([lang="hi"], [lang="mr"]) :is(.sol-card, .prod-row) h3 > .sol-plus {
+  top: -0.19em;
+}
+
+/* Centred headings: same idea. Margins still sum with the 0.42em box to zero
+   advance, so centring is unchanged; the mark moves 0.02em left. Measured on
+   every centred heading in both languages, including the ones that start
+   with a Latin "B" (Berg+Schmidt), all within 2px of English. */
+html:is([lang="hi"], [lang="mr"]) .bs-mark--center::before {
+  margin-left: -0.36em;
+  margin-right: -0.06em;
+}

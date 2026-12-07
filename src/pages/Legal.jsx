@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useT } from '../i18n/I18n';
 import './Legal.css';
 import usePageMeta from '../usePageMeta';
 
@@ -22,24 +22,24 @@ const PAGES = {
 };
 
 export default function Legal({ page }) {
+  const t = useT();
   const p = PAGES[page];
-  usePageMeta(p.title, p.intro);
+  usePageMeta(t(p.title), t(p.intro));
   return (
     <main className="legal-page">
       <div className="pg-hero">
         <div className="pg-hero-inner">
-          <h1 className="bs-mark">{p.title}</h1>
-          <p>{p.intro}</p>
+          <h1 className="bs-mark">{t(p.title)}</h1>
+          <p>{t(p.intro)}</p>
         </div>
       </div>
       <div className="legal-inner">
         <div className="legal-notice">
-          <h2>Publication pending</h2>
+          <h2>{t('Publication pending')}</h2>
           <p>
-            This page is being prepared and will be published shortly. For any
-            question in the meantime, please get in touch with our team.
+            {t('This page is being prepared and will be published shortly. For any question in the meantime, please get in touch with our team.')}
           </p>
-          <Link to="/contact" className="btn-primary">Contact Us</Link>
+          <Link to="/contact" className="btn-primary">{t('Contact Us')}</Link>
         </div>
       </div>
     </main>

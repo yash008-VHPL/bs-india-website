@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
+import { Link, useT } from '../i18n/I18n';
 import { PRODUCTS, SPECIES } from '../data/products';
 import Icon from '../components/Icon';
 import './Species.css';
@@ -13,7 +14,8 @@ const SD = {
     ch:['Negative energy balance (NEB) in early lactation','Body condition score loss post-calving','Milk fat depression in high-producing animals','Reproductive performance and conception rates','Maximising milk solids output in peak production']},
 };
 export default function Species() {
-  usePageMeta('Species', "Nutritional solutions for poultry, dairy cows and buffalo in India - feed fats, phospholipids, rumen-protected nutrients and gut health.");
+  const t = useT();
+  usePageMeta(t('Species'), t("Nutritional solutions for poultry, dairy cows and buffalo in India - feed fats, phospholipids, rumen-protected nutrients and gut health."));
   const loc=useLocation();
   useEffect(()=>{
     if(loc.hash){const el=document.getElementById(loc.hash.slice(1));if(el)setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),100);}
@@ -21,26 +23,25 @@ export default function Species() {
   return (
     <main className="sp-page">
       <div className="pg-hero"><div className="pg-hero-inner">
-        <h1 className="bs-mark">Species</h1>
-        <p>Tailored nutritional solutions for India's poultry and dairy producers.</p>
+        <h1 className="bs-mark">{t('Species')}</h1>
+        <p>{t('Tailored nutritional solutions for India\'s poultry and dairy producers.')}</p>
       </div></div>
       <nav className="sp-tabs">
-        {SPECIES.map(s=><a key={s.id} href={`#${s.id}`} className="sp-tab"><Icon name={s.id} size={20}/> {s.label}</a>)}
+        {SPECIES.map(s=><a key={s.id} href={`#${s.id}`} className="sp-tab"><Icon name={s.id} size={20}/> {t(s.label)}</a>)}
       </nav>
       {SPECIES.map(({id})=>{
-        const d=SD[id]; const prods=PRODUCTS.filter(p=>p.species.includes(id));
-        return (
+        const d=SD[id]; const prods=PRODUCTS.filter(p=>p.species.includes(id)); return (
           <section key={id} id={id} className="sp-sec">
             <div className="sp-inner">
-              <div className="sp-img"><img src={d.img} alt={d.label} loading="lazy"/></div>
+              <div className="sp-img"><img src={d.img} alt={t(d.label)} loading="lazy"/></div>
               <div className="sp-content">
-                <h2 className="bs-mark">{d.headline}</h2>
-                <p className="sp-intro">{d.intro}</p>
-                <h3>Key Challenges We Address</h3>
-                <ul className="ch-list">{d.ch.map((c,i)=><li key={i}><span className="ch-dot"/>{c}</li>)}</ul>
+                <h2 className="bs-mark">{t(d.headline)}</h2>
+                <p className="sp-intro">{t(d.intro)}</p>
+                <h3>{t('Key Challenges We Address')}</h3>
+                <ul className="ch-list">{d.ch.map((c,i)=><li key={i}><span className="ch-dot"/>{t(c)}</li>)}</ul>
                 <div className="sp-prods">
-                  <h3>Our Products for {d.label}</h3>
-                  {prods.map(p=><Link to={`/products/${p.id}`} key={p.id} className="sp-pl"><span className="sol-bullet" aria-hidden="true" /><div><span className="spn">{p.name}</span><span className="sps">{p.subtitle}</span></div></Link>)}
+                  <h3>{t('Our Products for {species}').replace('{species}', t(d.label))}</h3>
+                  {prods.map(p=><Link to={`/products/${p.id}`} key={p.id} className="sp-pl"><span className="sol-bullet" aria-hidden="true" /><div><span className="spn">{p.name}</span><span className="sps">{t(p.subtitle)}</span></div></Link>)}
                 </div>
               </div>
             </div>

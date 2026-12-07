@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useT } from '../i18n/I18n';
 import map from './indiaMapData.json';
 import './IndiaMap.css';
 
@@ -122,7 +122,10 @@ function Marker({ m, active, setActive }) {
   );
 }
 
+// City names, distributor names and regions are looked up for display only;
+// the English values stay the keys for marker positions and the enquiry form.
 function LegendBlock({ title, color, items, active, setActive, onEnquire }) {
+  const t = useT();
   return (
     <div className="im-leg-block">
       <div className="im-leg-head">
@@ -136,7 +139,7 @@ function LegendBlock({ title, color, items, active, setActive, onEnquire }) {
             className={'im-leg-row' + (active === m.n ? ' is-active' : '')}
             role="button"
             tabIndex={0}
-            title={`Enquire about ${m.city}`}
+            title={t('Enquire about {city}').replace('{city}', t(m.city))}
             onMouseEnter={() => setActive(m.n)}
             onMouseLeave={() => setActive(null)}
             onClick={() => onEnquire(m)}
@@ -151,13 +154,13 @@ function LegendBlock({ title, color, items, active, setActive, onEnquire }) {
               <span>{m.n}</span>
             </span>
             <span className="im-leg-txt">
-              <strong>{m.city}</strong>
+              <strong>{t(m.city)}</strong>
               {m.kind === 'company' ? (
-                <em>{m.detail}</em>
+                <em>{t(m.detail)}</em>
               ) : m.proposed ? (
-                <em>Coming soon{m.cover ? ` · ${m.cover}` : ''}</em>
+                <em>{t('Coming soon')}{m.cover ? ` · ${t(m.cover)}` : ''}</em>
               ) : (
-                <em>{m.detail}{m.cover ? ` · ${m.cover}` : ''}</em>
+                <em>{m.detail}{m.cover ? ` · ${t(m.cover)}` : ''}</em>
               )}
             </span>
           </li>
@@ -168,6 +171,7 @@ function LegendBlock({ title, color, items, active, setActive, onEnquire }) {
 }
 
 export default function IndiaMap() {
+  const t = useT();
   const [active, setActive] = useState(null);
   const navigate = useNavigate();
   const company = MARKERS.filter((m) => m.kind === 'company');
@@ -206,7 +210,7 @@ export default function IndiaMap() {
         className="india-map-svg"
         viewBox={map.viewBox}
         role="img"
-        aria-label="Berg+Schmidt India - locations and distribution network"
+        aria-label={t('Berg+Schmidt India - locations and distribution network')}
       >
         {/* Neighbouring countries - faint context outlines */}
         <g className="im-neighbors">
@@ -235,10 +239,10 @@ export default function IndiaMap() {
       </svg>}
 
       <div className="india-map-legend">
-        <LegendBlock title="Dairy Representatives" color={C_DAIRY} items={dairy} active={active} setActive={setActive} onEnquire={handleEnquire} />
-        <LegendBlock title="Poultry Representatives" color={C_POULTRY} items={poultry} active={active} setActive={setActive} onEnquire={handleEnquire} />
-        <LegendBlock title="Feed Fats & Oils Representatives" color={C_COMMODITY} items={commodity} active={active} setActive={setActive} onEnquire={handleEnquire} />
-        <LegendBlock title="Offices & Manufacturing" color={C_HEF} items={company} active={active} setActive={setActive} onEnquire={handleEnquire} />
+        <LegendBlock title={t('Dairy Representatives')} color={C_DAIRY} items={dairy} active={active} setActive={setActive} onEnquire={handleEnquire} />
+        <LegendBlock title={t('Poultry Representatives')} color={C_POULTRY} items={poultry} active={active} setActive={setActive} onEnquire={handleEnquire} />
+        <LegendBlock title={t('Feed Fats & Oils Representatives')} color={C_COMMODITY} items={commodity} active={active} setActive={setActive} onEnquire={handleEnquire} />
+        <LegendBlock title={t('Offices & Manufacturing')} color={C_HEF} items={company} active={active} setActive={setActive} onEnquire={handleEnquire} />
       </div>
     </div>
   );

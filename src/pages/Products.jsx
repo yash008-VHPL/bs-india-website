@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useT, Rich } from '../i18n/I18n';
 import { PRODUCTS, GROUPS, SPECIES } from '../data/products';
 import Icon from '../components/Icon';
 import './Products.css';
@@ -10,30 +10,28 @@ import usePageMeta from '../usePageMeta';
  * Mr Wywiol: the division names are internal and must not appear publicly.
  */
 export default function Products() {
-  usePageMeta('Products', "Feed fats, phospholipid concentrates, enzymes, probiotics, rumen-protected fats and bypass nutrients for Indian poultry and dairy.");
+  const t = useT();
+  usePageMeta(t('Products'), t("Feed fats, phospholipid concentrates, enzymes, probiotics, rumen-protected fats and bypass nutrients for Indian poultry and dairy."));
   const [activeGroup, setActiveGroup] = useState('all');
   const [search, setSearch] = useState('');
 
   const filtered = PRODUCTS.filter(p => {
     const q = search.trim().toLowerCase();
-    const matchSearch = !q
-      || p.name.toLowerCase().includes(q)
-      || p.subtitle.toLowerCase().includes(q)
-      || p.type.toLowerCase().includes(q);
+    // Search the visitor's language and English, so either finds the product.
+    const hay = [p.name, p.subtitle, p.type, t(p.subtitle), t(p.type)];
+    const matchSearch = !q || hay.some(h => h && h.toLowerCase().includes(q));
     const matchGroup = activeGroup === 'all' || p.species.includes(activeGroup);
     return matchSearch && matchGroup;
   });
 
   // Products with no species tag (e.g. general-purpose feed fats) would
   // otherwise disappear from a species-grouped list.
-  const ungrouped = filtered.filter(p => !p.species.length);
-
-  return (
+  const ungrouped = filtered.filter(p => !p.species.length); return (
     <main className="products-page">
       <div className="pg-hero">
         <div className="pg-hero-inner">
-          <h1 className="bs-mark">Our Products</h1>
-          <p>Nutritional solutions for India&rsquo;s poultry and dairy producers.</p>
+          <h1 className="bs-mark">{t('Our Products')}</h1>
+          <p>{t('Nutritional solutions for India’s poultry and dairy producers.')}</p>
         </div>
       </div>
 
@@ -43,7 +41,7 @@ export default function Products() {
           className={`vert-tab${activeGroup === 'all' ? ' vert-tab--active' : ''}`}
           onClick={() => setActiveGroup('all')}
         >
-          All Products
+          {t('All Products')}
         </button>
         {GROUPS.map(g => (
           <button
@@ -51,7 +49,7 @@ export default function Products() {
             className={`vert-tab${activeGroup === g.id ? ' vert-tab--active' : ''}`}
             onClick={() => setActiveGroup(g.id)}
           >
-            <Icon name={g.icon} size={18} /> {g.label}
+            <Icon name={g.icon} size={18} /> {t(g.label)}
           </button>
         ))}
       </nav>
@@ -61,13 +59,13 @@ export default function Products() {
           <input
             className="sb-search"
             type="text"
-            placeholder="Search products"
+            placeholder={t('Search products')}
             value={search}
             onChange={e => setSearch(e.target.value)}
           />
 
           <div className="sb-section">
-            <div className="sb-section-label">Species</div>
+            <div className="sb-section-label">{t('Species')}</div>
             {[{ id: 'all', label: 'All Species' }, ...SPECIES].map(s => (
               <label key={s.id} className="sb-opt">
                 <input
@@ -76,34 +74,32 @@ export default function Products() {
                   checked={activeGroup === s.id}
                   onChange={() => setActiveGroup(s.id)}
                 />
-                {s.label}
+                {t(s.label)}
               </label>
             ))}
           </div>
 
           <button className="sb-reset" onClick={() => { setSearch(''); setActiveGroup('all'); }}>
-            Reset Filters
+            {t('Reset Filters')}
           </button>
         </aside>
 
         <section className="prod-list">
           <div className="prod-count">
-            Showing <strong>{filtered.length}</strong> of {PRODUCTS.length} products
+            <Rich text={t('Showing {0} of {1} products')} parts={[<strong key="n">{filtered.length}</strong>, PRODUCTS.length]} />
           </div>
 
           {activeGroup === 'all'
             ? (
               <>
                 {GROUPS.map(g => {
-                  const gProds = filtered.filter(p => p.species.includes(g.id));
-                  if (!gProds.length) return null;
-                  return (
+                  const gProds = filtered.filter(p => p.species.includes(g.id)); if (!gProds.length) return null; return (
                     <div key={g.id} className="prod-group">
                       <div className="prod-group-header">
                         <Icon name={g.icon} size={34} />
                         <div>
-                          <h2 className="prod-group-title">{g.label}</h2>
-                          <div className="prod-group-desc">{g.desc}</div>
+                          <h2 className="prod-group-title">{t(g.label)}</h2>
+                          <div className="prod-group-desc">{t(g.desc)}</div>
                         </div>
                       </div>
                       {gProds.map(p => <ProductRow key={p.id} p={p} />)}
@@ -114,8 +110,8 @@ export default function Products() {
                   <div className="prod-group">
                     <div className="prod-group-header">
                       <div>
-                        <h2 className="prod-group-title">Other Products</h2>
-                        <div className="prod-group-desc">Feed fats and ingredients supplied across livestock species.</div>
+                        <h2 className="prod-group-title">{t('Other Products')}</h2>
+                        <div className="prod-group-desc">{t('Feed fats and ingredients supplied across livestock species.')}</div>
                       </div>
                     </div>
                     {ungrouped.map(p => <ProductRow key={p.id} p={p} />)}
@@ -128,7 +124,7 @@ export default function Products() {
 
           {filtered.length === 0 && (
             <div style={{ padding: '48px 24px', textAlign: 'center', color: 'var(--text-light)' }}>
-              No products match your filters.
+              {t('No products match your filters.')}
             </div>
           )}
         </section>
@@ -138,6 +134,7 @@ export default function Products() {
 }
 
 function ProductRow({ p }) {
+  const t = useT();
   return (
     <Link to={`/products/${p.id}`} className="prod-row">
       <div className="prod-row-hdr">
@@ -149,15 +146,15 @@ function ProductRow({ p }) {
             : <><span className="sol-plus" aria-hidden="true" />{p.name}</>}
         </h3>
         <div className="prod-row-badges">
-          <span className="prod-row-type">{p.type}</span>
+          <span className="prod-row-type">{t(p.type)}</span>
         </div>
       </div>
-      <p className="prod-row-sub">{p.subtitle}</p>
-      <p className="prod-row-desc">{p.tagline}</p>
+      <p className="prod-row-sub">{t(p.subtitle)}</p>
+      <p className="prod-row-desc">{t(p.tagline)}</p>
       <div className="prod-row-tags">
         {p.species.map(s => (
           <span key={s} className="stag">
-            <Icon name={s} size={14} /> {s === 'poultry' ? 'Poultry' : 'Dairy'}
+            <Icon name={s} size={14} /> {t(s === 'poultry' ? 'Poultry' : 'Dairy')}
           </span>
         ))}
       </div>

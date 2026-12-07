@@ -26,6 +26,56 @@
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png"/>
     <link rel="icon" href="/favicon.ico" sizes="any"/>
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/>
+    <!-- Language on arrival. Runs before the app, so nobody sees English
+         first and then a jump. Order of precedence:
+           1. a language URL (/hi/..., /mr/...) is always shown as asked, and
+              any path starting with another two-letter segment is left alone;
+           2. search engines, link previewers and other bots are never
+              redirected (Google advises against language redirects for them);
+           3. a choice the visitor made in the language switcher ("bsi-lang",
+              in localStorage with a cookie fallback) is honoured on any
+              device, if that language is still published;
+           4. on a phone only, the system language picks the version, if that
+              language is published on this build. English listed first, or
+              no match, stays English. Tablets are not redirected.
+         %VITE_LANGS% is filled in at build time; left unfilled, English only.
+         The original referrer is kept in sessionStorage ("bsi-ref") because
+         the redirect replaces it with our own English URL. -->
+    <script>
+      (function () {
+        try {
+          var raw = '%VITE_LANGS%';
+          var langs = raw.indexOf('%') === 0 ? [] : raw.split(',');
+          for (var j = 0; j < langs.length; j++) langs[j] = langs[j].trim().toLowerCase();
+          var on = function (c) { return c && c !== 'en' && langs.indexOf(c) > -1; };
+          var base = '%BASE_URL%'.replace(/\/$/, '');
+          if (base.indexOf('%') === 0) base = '';
+          var path = location.pathname.slice(base.length) || '/';
+          if (/^\/[A-Za-z]{2}(\/|$)/.test(path)) return;
+          if (/bot|crawl|spider|slurp|lighthouse|facebookexternalhit|whatsapp|linkedin|telegram|preview|headless/i.test(navigator.userAgent)) return;
+          var go = function (code) {
+            try { if (document.referrer) sessionStorage.setItem('bsi-ref', document.referrer); } catch (e) {}
+            location.replace(base + '/' + code + (path === '/' ? '' : path) + location.search + location.hash);
+          };
+          var saved = null;
+          try { saved = localStorage.getItem('bsi-lang'); } catch (e) {}
+          if (!saved) { var m = document.cookie.match(/(?:^|; )bsi-lang=([a-z]{2})/); if (m) saved = m[1]; }
+          if (saved === 'en') return;
+          if (on(saved)) { go(saved); return; }
+          var uad = navigator.userAgentData;
+          var mobile = uad && typeof uad.mobile === 'boolean'
+            ? uad.mobile
+            : /Android.*Mobile|iPhone|iPod|Mobi/i.test(navigator.userAgent);
+          if (!mobile) return;
+          var prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
+          for (var i = 0; i < prefs.length; i++) {
+            var code = String(prefs[i]).toLowerCase().split('-')[0];
+            if (code === 'en') return;
+            if (on(code)) { go(code); return; }
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

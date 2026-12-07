@@ -1,8 +1,9 @@
-import { Link } from 'react-router-dom';
+import { Link, useT } from '../i18n/I18n';
 import Logo from './Logo';
 import './Footer.css';
 
 export default function Footer() {
+  const t = useT();
   return (
     <footer className="footer">
       <div className="footer-inner">
@@ -12,54 +13,54 @@ export default function Footer() {
           <Logo size="sm" white />
           <div className="footer-entity">
             <p>Berg+Schmidt India Pvt. Ltd.</p>
-            <p>A subsidiary of Berg+Schmidt Animal&nbsp;Nutrition&nbsp;Group</p>
-            <p>Pune, Maharashtra, India</p>
+            <p>{t('A subsidiary of Berg+Schmidt Animal\u00a0Nutrition\u00a0Group')}</p>
+            <p>{t('Pune, Maharashtra, India')}</p>
           </div>
         </div>
 
         {/* Poultry */}
         <div className="footer-col">
-          <h4>Poultry</h4>
+          <h4>{t('Poultry')}</h4>
           <ul>
             <li><Link to="/products/bergafat-dln2">Bergafat DLN2</Link></li>
             <li><Link to="/products/bergafat-fg">BergaFat FG</Link></li>
             <li><Link to="/products/bergaapur">Bergaapur</Link></li>
             <li><Link to="/products/bergaboost">BergaBoost</Link></li>
-            <li><Link to="/products" className="footer-more">More &rarr;</Link></li>
+            <li><Link to="/products" className="footer-more">{t('More')} &rarr;</Link></li>
           </ul>
         </div>
 
         {/* Dairy */}
         <div className="footer-col">
-          <h4>Dairy</h4>
+          <h4>{t('Dairy')}</h4>
           <ul>
             <li><Link to="/products/bergafat-t300">BergaFat-T 300</Link></li>
             <li><Link to="/products/fat-o-lip-ls">FAT-O-LIP LS</Link></li>
             <li><Link to="/products/lipoaktiv-l-met-60">LipoAktiv L-Met 60</Link></li>
             <li><Link to="/products/lipoaktiv-lys-40">LipoAktiv Lys 40</Link></li>
-            <li><Link to="/products" className="footer-more">More &rarr;</Link></li>
+            <li><Link to="/products" className="footer-more">{t('More')} &rarr;</Link></li>
           </ul>
         </div>
 
         {/* Company */}
         <div className="footer-col">
-          <h4>Company</h4>
+          <h4>{t('Company')}</h4>
           <ul>
-            <li><Link to="/company">About Us</Link></li>
-            <li><Link to="/species">Species</Link></li>
-            <li><Link to="/news">News</Link></li>
-            <li><Link to="/shop">Shop</Link></li>
-            <li><Link to="/contact">Contact</Link></li>
-            <li><a href="https://an.berg-schmidt.com" target="_blank" rel="noreferrer">Global Website</a></li>
+            <li><Link to="/company">{t('About Us')}</Link></li>
+            <li><Link to="/species">{t('Species')}</Link></li>
+            <li><Link to="/news">{t('News')}</Link></li>
+            <li><Link to="/shop">{t('Shop')}</Link></li>
+            <li><Link to="/contact">{t('Contact')}</Link></li>
+            <li><a href="https://an.berg-schmidt.com" target="_blank" rel="noreferrer">{t('Global Website')}</a></li>
           </ul>
         </div>
 
         {/* Legal */}
         <div className="footer-col">
-          <h4>Legal</h4>
+          <h4>{t('Legal')}</h4>
           <ul>
-            <li><Link to="/imprint">Imprint</Link></li>
-            <li><Link to="/privacy">Privacy Policy</Link></li>
+            <li><Link to="/imprint">{t('Imprint')}</Link></li>
+            <li><Link to="/privacy">{t('Privacy Policy')}</Link></li>
           </ul>
           <div className="footer-social">
             <a href="https://www.linkedin.com/company/berg-schmidt-animal-nutrition/" target="_blank" rel="noreferrer" aria-label="LinkedIn">
@@ -73,7 +74,7 @@ export default function Footer() {
       </div>
 
       <div className="footer-bottom">
-        <p>&copy; {new Date().getFullYear()} Berg+Schmidt India Pvt. Ltd. All rights reserved.</p>
+        <p>&copy; {new Date().getFullYear()} Berg+Schmidt India Pvt. Ltd. {t('All rights reserved.')}</p>
       </div>
     </footer>
   );
