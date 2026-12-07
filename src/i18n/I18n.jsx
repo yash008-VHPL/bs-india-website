@@ -103,6 +103,13 @@ export function useNavigate() {
   return (to, opts) => nav(withLang(lang, to), opts);
 }
 
+// Store the visitor's choice for index.html: localStorage, plus a one-year
+// cookie for browsers where storage is blocked.
+function rememberLang(code) {
+  try { localStorage.setItem('bsi-lang', code); } catch { /* storage off */ }
+  try { document.cookie = `bsi-lang=${code}; path=/; max-age=31536000; SameSite=Lax; Secure`; } catch { /* ignore */ }
+}
+
 /** Switcher: same page, other language. Hidden when only English is enabled. */
 export function LangSwitcher({ className = '' }) {
   const { lang } = useI18n();
@@ -121,7 +128,7 @@ export function LangSwitcher({ className = '' }) {
           className={l.code === lang ? 'active' : ''}
           // Remember the visitor's own choice; index.html honours it on the
           // next visit and it overrides the phone's system language.
-          onClick={() => { try { localStorage.setItem('bsi-lang', l.code); } catch { /* storage off */ } }}
+          onClick={() => rememberLang(l.code)}
         >
           {l.label}
         </RRLink>
