@@ -48,8 +48,8 @@ function NotFound() {
   );
 }
 
-// The router must know it is mounted under /beta on the review build,
-// otherwise every Link would point back at the production root.
+// The router must know its base when the site is built for a sub-path
+// (BASE_PATH), otherwise every Link would point back at the root.
 const BASENAME = import.meta.env.BASE_URL.replace(/\/$/, '') || '/';
 
 // Minimal loading state - just a blank screen, no spinner overhead

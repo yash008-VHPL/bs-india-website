@@ -13,7 +13,7 @@ export default function Footer() {
           <Logo size="sm" white />
           <div className="footer-entity">
             <p>Berg+Schmidt India Pvt. Ltd.</p>
-            <p>{t('A subsidiary of Berg+Schmidt Animal Nutrition Group')}</p>
+            <p>{t('A subsidiary of Berg+Schmidt Animal\u00a0Nutrition\u00a0Group')}</p>
             <p>{t('Pune, Maharashtra, India')}</p>
           </div>
         </div>

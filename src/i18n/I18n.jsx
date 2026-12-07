@@ -20,13 +20,19 @@ import './indic.css';
  * scripts/i18n-check.mjs lists every English string and fails a build whose
  * enabled language is missing any of them.
  */
-const loaders = import.meta.glob('./dict/*.json');
+import loaders from 'virtual:i18n-dicts';
 const cache = {};
-function loadDict(lang) {
+/* Starts (or reuses) the dictionary download. The promise is marked
+   fulfilled when it settles, so React's use() reads it synchronously after
+   that and never shows the loading state twice for the same language. */
+export function loadDict(lang) {
   if (lang === DEFAULT_LANG) return null;
   if (!cache[lang]) {
-    const load = loaders[`./dict/${lang}.json`];
-    cache[lang] = load ? load().then(m => m.default) : Promise.resolve({});
+    const load = loaders[lang];
+    const p = load ? load().then(m => m.default) : Promise.resolve({});
+    p.status = 'pending';
+    p.then(v => { p.status = 'fulfilled'; p.value = v; }, e => { p.status = 'rejected'; p.reason = e; });
+    cache[lang] = p;
   }
   return cache[lang];
 }
@@ -129,6 +135,9 @@ export function LangSwitcher({ className = '' }) {
           // Remember the visitor's own choice; index.html honours it on the
           // next visit and it overrides the phone's system language.
           onClick={() => rememberLang(l.code)}
+          onPointerEnter={() => loadDict(l.code)}
+          onFocus={() => loadDict(l.code)}
+          onTouchStart={() => loadDict(l.code)}
         >
           {l.label}
         </RRLink>
