@@ -26,6 +26,46 @@
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png"/>
     <link rel="icon" href="/favicon.ico" sizes="any"/>
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/>
+    <!-- Language on arrival. Runs before the app, so nobody sees English
+         first and then a jump. Order of precedence:
+           1. a language URL (/hi/..., /mr/...) is always shown as asked;
+           2. a choice the visitor made in the language switcher (stored as
+              "bsi-lang") is honoured on any device;
+           3. on a phone or tablet only, the system language picks the
+              version, if that language is published on this build.
+         English as the phone's first language, or no match, stays English.
+         %VITE_LANGS% is filled in at build time; left unfilled, English only. -->
+    <script>
+      (function () {
+        try {
+          var raw = '%VITE_LANGS%';
+          var langs = raw.indexOf('%') === 0 ? ['en'] : raw.split(',');
+          var base = '%BASE_URL%'.replace(/\/$/, '');
+          if (base.indexOf('%') === 0) base = '';
+          var path = location.pathname.slice(base.length) || '/';
+          var m = path.match(/^\/([a-z]{2})(?=\/|$)/);
+          if (m && langs.indexOf(m[1]) > 0) return;
+          var go = function (code) {
+            if (code === 'en' || langs.indexOf(code) < 1) return;
+            location.replace(base + '/' + code + (path === '/' ? '' : path) + location.search + location.hash);
+          };
+          var saved = null;
+          try { saved = localStorage.getItem('bsi-lang'); } catch (e) {}
+          if (saved) { go(saved); return; }
+          var uad = navigator.userAgentData;
+          var mobile = uad && typeof uad.mobile === 'boolean'
+            ? uad.mobile
+            : /Android|iPhone|iPad|iPod|Mobi/i.test(navigator.userAgent);
+          if (!mobile) return;
+          var prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
+          for (var i = 0; i < prefs.length; i++) {
+            var code = String(prefs[i]).toLowerCase().split('-')[0];
+            if (code === 'en') return;
+            if (langs.indexOf(code) > 0) { go(code); return; }
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

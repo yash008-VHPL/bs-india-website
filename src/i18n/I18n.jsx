@@ -119,6 +119,9 @@ export function LangSwitcher({ className = '' }) {
           hrefLang={l.code}
           aria-current={l.code === lang ? 'true' : undefined}
           className={l.code === lang ? 'active' : ''}
+          // Remember the visitor's own choice; index.html honours it on the
+          // next visit and it overrides the phone's system language.
+          onClick={() => { try { localStorage.setItem('bsi-lang', l.code); } catch { /* storage off */ } }}
         >
           {l.label}
         </RRLink>
