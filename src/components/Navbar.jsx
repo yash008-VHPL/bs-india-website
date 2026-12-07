@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, LangSwitcher, useBarePath, useT } from '../i18n/I18n';
 import Logo from './Logo';
 import './Navbar.css';
 
@@ -14,7 +14,8 @@ const NAV = [
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
-  const { pathname } = useLocation();
+  const pathname = useBarePath();
+  const t = useT();
 
   return (
     <header className="site-header">
@@ -23,9 +24,10 @@ export default function Navbar() {
         <div className="topbar-inner">
           <span className="topbar-entity">Berg+Schmidt India Pvt. Ltd.</span>
           <div className="topbar-links">
-            <a href="https://an.berg-schmidt.com" target="_blank" rel="noreferrer">Global Site</a>
+            <a href="https://an.berg-schmidt.com" target="_blank" rel="noreferrer">{t('Global Site')}</a>
             <span className="topbar-sep">|</span>
-            <Link to="/contact">Enquire</Link>
+            <Link to="/contact">{t('Enquire')}</Link>
+            <LangSwitcher />
           </div>
         </div>
       </div>
@@ -43,12 +45,12 @@ export default function Navbar() {
                 className={pathname.startsWith(href) ? 'active' : ''}
                 onClick={() => setOpen(false)}
               >
-                {label}{badge && <span className="nav-badge">{badge}</span>}
+                {t(label)}{badge && <span className="nav-badge">{t(badge)}</span>}
               </Link>
             </li>
           ))}
         </ul>
-        <button className={`burger${open ? ' open' : ''}`} onClick={() => setOpen(o => !o)} aria-label="Toggle menu">
+        <button className={`burger${open ? ' open' : ''}`} onClick={() => setOpen(o => !o)} aria-label={t('Toggle menu')}>
           <span /><span /><span />
         </button>
       </nav>

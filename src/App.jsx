@@ -1,11 +1,12 @@
-import { BrowserRouter, Routes, Route, useLocation, Link } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Outlet, useLocation } from 'react-router-dom';
 import { useEffect, lazy, Suspense } from 'react';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
-import BetaBanner from './BetaBanner';
 import './index.css';
 import './App.css';
 import usePageMeta from './usePageMeta';
+import { I18nProvider, Link, useT, useHreflang } from './i18n/I18n';
+import { ENABLED, DEFAULT_LANG } from './i18n/langs';
 
 // Lazy load all pages - only downloaded when the user navigates to them
 const Home          = lazy(() => import('./pages/Home'));
@@ -25,22 +26,22 @@ function ScrollToTop() {
 }
 
 function NotFound() {
-  usePageMeta('Page Not Found', 'That address does not exist on berg-schmidt.co.in.');
+  const t = useT();
+  usePageMeta(t('Page Not Found'), t('That address does not exist on berg-schmidt.co.in.'));
   return (
     <main className="notfound-page">
       <div className="pg-hero">
         <div className="pg-hero-inner">
-          <h1 className="bs-mark">Page Not Found</h1>
-          <p>That address does not exist on this site.</p>
+          <h1 className="bs-mark">{t('Page Not Found')}</h1>
+          <p>{t('That address does not exist on this site.')}</p>
         </div>
       </div>
       <div className="notfound-inner">
-        <p>The page may have moved, or the link may be out of date. Our products,
-           species pages and contact details are all a click away.</p>
+        <p>{t('The page may have moved, or the link may be out of date. Our products, species pages and contact details are all a click away.')}</p>
         <div className="notfound-cta">
-          <Link to="/" className="btn-primary">Home</Link>
-          <Link to="/products" className="btn-outline">Our Products</Link>
-          <Link to="/contact" className="btn-outline">Contact Us</Link>
+          <Link to="/" className="btn-primary">{t('Home')}</Link>
+          <Link to="/products" className="btn-outline">{t('Our Products')}</Link>
+          <Link to="/contact" className="btn-outline">{t('Contact Us')}</Link>
         </div>
       </div>
     </main>
@@ -54,29 +55,56 @@ const BASENAME = import.meta.env.BASE_URL.replace(/\/$/, '') || '/';
 // Minimal loading state - just a blank screen, no spinner overhead
 const PageLoader = () => <div style={{ minHeight: '60vh' }} />;
 
+/* One shell per language. Navbar and Footer sit inside the provider so they
+   are translated too; the provider suspends until the dictionary has loaded. */
+function LangShell({ lang }) {
+  return (
+    <Suspense fallback={<PageLoader />}>
+      <I18nProvider lang={lang}>
+        <Hreflang />
+        <Navbar />
+        <div className="app-content">
+          <Suspense fallback={<PageLoader />}>
+            <Outlet />
+          </Suspense>
+        </div>
+        <Footer />
+      </I18nProvider>
+    </Suspense>
+  );
+}
+
+function Hreflang() { useHreflang(); return null; }
+
+const pageRoutes = (
+  <>
+    <Route index                element={<Home />} />
+    <Route path="company"       element={<Company />} />
+    <Route path="products"      element={<Products />} />
+    <Route path="products/:id"  element={<ProductDetail />} />
+    <Route path="species"       element={<Species />} />
+    <Route path="news"          element={<News />} />
+    <Route path="contact"       element={<Contact />} />
+    <Route path="shop"          element={<Webstore />} />
+    <Route path="imprint"       element={<Legal page="imprint" />} />
+    <Route path="privacy"       element={<Legal page="privacy" />} />
+    <Route path="*"             element={<NotFound />} />
+  </>
+);
+
 function Layout() {
   return (
     <div className="app-layout">
-      <BetaBanner />
-      <Navbar />
-      <div className="app-content">
-        <Suspense fallback={<PageLoader />}>
-          <Routes>
-            <Route path="/"            element={<Home />} />
-            <Route path="/company"     element={<Company />} />
-            <Route path="/products"    element={<Products />} />
-            <Route path="/products/:id" element={<ProductDetail />} />
-            <Route path="/species"     element={<Species />} />
-            <Route path="/news"        element={<News />} />
-            <Route path="/contact"     element={<Contact />} />
-            <Route path="/shop"        element={<Webstore />} />
-            <Route path="/imprint"     element={<Legal page="imprint" />} />
-            <Route path="/privacy"     element={<Legal page="privacy" />} />
-            <Route path="*"            element={<NotFound />} />
-          </Routes>
-        </Suspense>
-      </div>
-      <Footer />
+      <Routes>
+        {ENABLED.filter(l => l.code !== DEFAULT_LANG).map(l => (
+          <Route key={l.code} path={`/${l.code}`} element={<LangShell lang={l.code} />}>
+            {pageRoutes}
+          </Route>
+        ))}
+        <Route path="/" element={<LangShell lang={DEFAULT_LANG} />}>
+          {pageRoutes}
+        </Route>
+      </Routes>
     </div>
   );
 }
