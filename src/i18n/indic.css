@@ -144,3 +144,11 @@ html:is([lang="hi"], [lang="mr"]) :is(.bs-mark, .bs-mark-green):not(.bs-mark--ce
 html:is([lang="hi"], [lang="mr"]) :is(.sol-card, .prod-row) h3 > .sol-plus {
   top: -0.19em;
 }
+
+/* Centred headings: same idea. Margins still sum with the 0.42em box to zero
+   advance, so centring is unchanged; the mark moves 0.04em left to match the
+   English overlap on the first Devanagari letter. */
+html:is([lang="hi"], [lang="mr"]) .bs-mark--center::before {
+  margin-left: -0.38em;
+  margin-right: -0.04em;
+}
