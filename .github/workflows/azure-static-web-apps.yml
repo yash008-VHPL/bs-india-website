@@ -34,7 +34,7 @@ jobs:
       # here and that change is merged. PREVIEW_LANGS is PR staging.
       - name: Choose languages for this build
         run: |
-          LIVE_LANGS=en
+          LIVE_LANGS=en,hi,mr
           PREVIEW_LANGS=en,hi,mr
           if [ "${{ github.event_name }}" = "pull_request" ]; then
             echo "VITE_LANGS=$PREVIEW_LANGS"    >> "$GITHUB_ENV"
