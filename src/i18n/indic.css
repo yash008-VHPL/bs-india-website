@@ -128,3 +128,19 @@ html:is([lang="hi"], [lang="mr"], [lang="pa"], [lang="gu"]) * {
 .lang-switch a { opacity: .75; padding: 12px 4px; margin: -12px 0; } /* bigger tap target, same layout */
 .lang-switch a.active { opacity: 1; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .lang-switch a:hover { opacity: 1; }
+
+/*
+ * Accent mark on Devanagari headings. The English offsets (index.css) are
+ * tuned to Inter capitals; Devanagari's headline bar sits lower in the em box,
+ * so with the same offsets the mark floated 4-5px further away than in
+ * English. Pixel-measured on every heading at 1280 and 390px (2026-12-07):
+ * these values bring the gap within 2px of the English pages.
+ * Centred headings (.bs-mark--center) are unaffected and keep their rule.
+ */
+html:is([lang="hi"], [lang="mr"]) :is(.bs-mark, .bs-mark-green):not(.bs-mark--center)::before {
+  top: -0.24em;
+  left: -0.37em;
+}
+html:is([lang="hi"], [lang="mr"]) :is(.sol-card, .prod-row) h3 > .sol-plus {
+  top: -0.19em;
+}
