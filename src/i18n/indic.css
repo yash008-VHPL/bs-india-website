@@ -135,7 +135,7 @@ html:is([lang="hi"], [lang="mr"], [lang="pa"], [lang="gu"]) * {
  * so with the same offsets the mark floated 4-5px further away than in
  * English. Pixel-measured on every heading at 1280 and 390px (2026-12-07):
  * these values bring the gap within 2px of the English pages.
- * Centred headings (.bs-mark--center) are unaffected and keep their rule.
+ * Centred headings (.bs-mark--center) have their own rule below.
  */
 html:is([lang="hi"], [lang="mr"]) :is(.bs-mark, .bs-mark-green):not(.bs-mark--center)::before {
   top: -0.24em;
@@ -146,9 +146,10 @@ html:is([lang="hi"], [lang="mr"]) :is(.sol-card, .prod-row) h3 > .sol-plus {
 }
 
 /* Centred headings: same idea. Margins still sum with the 0.42em box to zero
-   advance, so centring is unchanged; the mark moves 0.04em left to match the
-   English overlap on the first Devanagari letter. */
+   advance, so centring is unchanged; the mark moves 0.02em left. Measured on
+   every centred heading in both languages, including the ones that start
+   with a Latin "B" (Berg+Schmidt), all within 2px of English. */
 html:is([lang="hi"], [lang="mr"]) .bs-mark--center::before {
-  margin-left: -0.38em;
-  margin-right: -0.04em;
+  margin-left: -0.36em;
+  margin-right: -0.06em;
 }
