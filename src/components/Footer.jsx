@@ -1,6 +1,7 @@
 /* global __BUILD_YEAR__ */
 import { Link, useT } from '../i18n/I18n';
 import Logo from './Logo';
+import Icon from './Icon';
 import './Footer.css';
 
 export default function Footer() {
@@ -19,28 +20,13 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Poultry */}
+        {/* Species: the official glyphs instead of product lists */}
         <div className="footer-col">
-          <h4>{t('Poultry')}</h4>
-          <ul>
-            <li><Link to="/products/bergafat-dln2">Bergafat DLN2</Link></li>
-            <li><Link to="/products/bergafat-fg">BergaFat FG</Link></li>
-            <li><Link to="/products/bergaapur">Bergaapur</Link></li>
-            <li><Link to="/products/bergaboost">BergaBoost</Link></li>
-            <li><Link to="/products" className="footer-more">{t('More')} &rarr;</Link></li>
-          </ul>
-        </div>
-
-        {/* Dairy */}
-        <div className="footer-col">
-          <h4>{t('Dairy')}</h4>
-          <ul>
-            <li><Link to="/products/bergafat-t300">BergaFat-T 300</Link></li>
-            <li><Link to="/products/fat-o-lip-ls">FAT-O-LIP LS</Link></li>
-            <li><Link to="/products/lipoaktiv-l-met-60">LipoAktiv L-Met 60</Link></li>
-            <li><Link to="/products/lipoaktiv-lys-40">LipoAktiv Lys 40</Link></li>
-            <li><Link to="/products" className="footer-more">{t('More')} &rarr;</Link></li>
-          </ul>
+          <h4>{t('Species')}</h4>
+          <div className="footer-species">
+            <Link to="/species#poultry"><Icon name="poultry" size={44}/><span>{t('Poultry')}</span></Link>
+            <Link to="/species#dairy"><Icon name="dairy" size={44}/><span>{t('Dairy')}</span></Link>
+          </div>
         </div>
 
         {/* Company */}
@@ -48,6 +34,7 @@ export default function Footer() {
           <h4>{t('Company')}</h4>
           <ul>
             <li><Link to="/company">{t('About Us')}</Link></li>
+            <li><Link to="/products">{t('Products')}</Link></li>
             <li><Link to="/species">{t('Species')}</Link></li>
             <li><Link to="/news">{t('News')}</Link></li>
             <li><Link to="/shop">{t('Shop')}</Link></li>
