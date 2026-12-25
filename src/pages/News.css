@@ -24,7 +24,7 @@
 /* --- Article ---------------------------------------------------------- */
 .nw-article { max-width: 1248px; margin: 0 auto; padding: 40px 24px 72px; }
 .nw-article > * { max-width: 760px; }
-.nw-head h1 { color: var(--green-dark); margin: 12px 0 12px; }
+.nw-head h1 { color: var(--green-dark); margin: 20px 0 12px; }
 .nw-sum { font-size: var(--fs-sub); line-height: var(--lh-sub); color: var(--text-mid); margin-bottom: 14px; }
 .nw-byline { font-size: var(--fs-label); color: var(--text-light); padding-bottom: 20px; border-bottom: 1px solid var(--border); }
 .nw-byline a { color: var(--green-dark); font-weight: 600; }

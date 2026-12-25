@@ -103,5 +103,5 @@ fs.writeFileSync(path.join(OUT, 'news.json'), JSON.stringify({ posts }, null, 1)
 // Light index (no article bodies) for listing pages and product cross-links,
 // so the full text only loads with the article page itself.
 fs.writeFileSync(path.join(OUT, 'news-index.json'),
-  JSON.stringify({ posts: posts.map(({ html, faq, ...p }) => p) }, null, 1));
+  JSON.stringify({ posts: posts.map(p => { const c = { ...p }; delete c.html; delete c.faq; return c; }) }, null, 1));
 console.log(`news: ${posts.length} post(s)${withFixtures ? ' (fixtures included)' : ''}`);
