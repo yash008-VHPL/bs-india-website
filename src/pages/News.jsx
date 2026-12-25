@@ -4,7 +4,7 @@ import './Products.css';
 import './ProductDetail.css';
 import './News.css';
 import usePageMeta from '../usePageMeta';
-import { breadcrumbs } from '../seo';
+import { breadcrumbs, BYLINE } from '../seo';
 import NEWS from '../generated/news-index.json';
 
 const LABEL = { poultry: 'Poultry', dairy: 'Dairy' };
@@ -20,7 +20,7 @@ export function PostCard({ post }) {
       <h2 className="nw-card-title"><Link to={`/news/${post.slug}`}>{post.title}</Link></h2>
       <p className="nw-card-sum">{post.summary}</p>
       <p className="nw-card-by">
-        {post.authors.map(id => NEWS.authors[id].name).join(', ')} &middot; {post.readMins} min read
+        {BYLINE} &middot; {post.readMins} min read
       </p>
     </article>
   );

@@ -11,9 +11,13 @@ import { ENABLED, DEFAULT_LANG } from './i18n/langs';
 /*
  * Lazy pages. After a deploy, an open tab still holds the old chunk names,
  * which no longer exist; the import fails and the page would go blank. One
- * hard reload fetches the new build. The sessionStorage flag stops a loop.
+ * hard reload fetches the new build. The sessionStorage flag stops a loop, and
+ * is cleared only once a page chunk has loaded.
  */
-const load = (fn) => lazy(() => fn().catch((err) => {
+const load = (fn) => lazy(() => fn().then((m) => {
+  try { sessionStorage.removeItem('bs-chunk-reload'); } catch { /* storage blocked */ }
+  return m;
+}, (err) => {
   try {
     if (typeof window !== 'undefined' && !sessionStorage.getItem('bs-chunk-reload')) {
       sessionStorage.setItem('bs-chunk-reload', '1');
@@ -32,7 +36,6 @@ const PAGES = {
   Species:       load(() => import('./pages/Species')),
   News:          load(() => import('./pages/News')),
   NewsPost:      load(() => import('./pages/NewsPost')),
-  NewsAuthor:    load(() => import('./pages/NewsAuthor')),
   Contact:       load(() => import('./pages/Contact')),
   Webstore:      load(() => import('./pages/Webstore')),
   Legal:         load(() => import('./pages/Legal')),
@@ -89,7 +92,6 @@ const pageRoutes = (
     <Route path="news"            element={<P.News />} />
     <Route path="news/poultry"    element={<P.News species="poultry" />} />
     <Route path="news/dairy"      element={<P.News species="dairy" />} />
-    <Route path="news/authors/:id" element={<P.NewsAuthor />} />
     <Route path="news/:slug"      element={<P.NewsPost />} />
     <Route path="contact"         element={<P.Contact />} />
     <Route path="shop"            element={<P.Webstore />} />

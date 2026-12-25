@@ -5,14 +5,13 @@ import './ProductDetail.css';
 import './News.css';
 import usePageMeta from '../usePageMeta';
 import NotFound from '../components/NotFound';
-import { breadcrumbs, articleLd, faqLd } from '../seo';
+import { breadcrumbs, articleLd, faqLd, BYLINE } from '../seo';
 import { PRODUCTS } from '../data/products';
 import NEWS from '../generated/news.json';
 
 export default function NewsPost() {
   const { slug } = useParams();
   const post = NEWS.posts.find(p => p.slug === slug);
-  const A = NEWS.authors;
   usePageMeta(post?.title ?? null, post?.summary ?? null, post ? {
     path: `/news/${post.slug}`,
     noindex: post.fixture,
@@ -20,7 +19,7 @@ export default function NewsPost() {
     image: post.image,
     jsonLd: [
       breadcrumbs([['Home', '/'], ['News', '/news'], [post.title, `/news/${post.slug}`]]),
-      articleLd(post, A),
+      articleLd(post),
       faqLd(post.faq),
     ].filter(Boolean),
   } : {});
@@ -41,7 +40,7 @@ export default function NewsPost() {
           <h1 className="bs-mark">{post.title}</h1>
           <p className="nw-sum">{post.summary}</p>
           <p className="nw-byline">
-            {post.authors.map((id, i) => <span key={id}>{i > 0 && ', '}<Link to={`/news/authors/${id}`}>{A[id].name}</Link></span>)}
+            {BYLINE}
             {' '}&middot; <time dateTime={post.date}>{post.date}</time>
             {post.updated && <> &middot; Updated <time dateTime={post.updated}>{post.updated}</time></>}
             {' '}&middot; {post.readMins} min read
@@ -83,13 +82,6 @@ export default function NewsPost() {
         )}
 
         <footer className="nw-authors">
-          {post.authors.map(id => (
-            <div key={id} className="nw-author">
-              <p className="pd-sp-name"><Link to={`/news/authors/${id}`}>{A[id].name}</Link></p>
-              {A[id].role && <p className="pd-sp-sub">{A[id].role}</p>}
-              {A[id].bio && <p className="nw-author-bio">{A[id].bio}</p>}
-            </div>
-          ))}
           <div className="pd-cta">
             <Link to="/contact" className="btn-primary">Talk to Our Technical Team</Link>
           </div>

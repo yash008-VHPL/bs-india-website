@@ -2,7 +2,6 @@
 title: "Render test - not for publication"
 summary: "Layout check for the News article template. Built into staging previews only, never into production."
 date: "2026-01-01"
-authors: [fixture]
 species: [poultry]
 products: [bergaapur, lipovital-gl90]
 takeaways:

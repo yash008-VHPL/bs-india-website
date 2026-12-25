@@ -2,7 +2,7 @@
 title: "Phospholipids in livestock nutrition: from emulsification to performance"
 summary: "Why phospholipids matter beyond emulsification, how they improve fat use in poultry, and why ruminants need a different approach."
 date: "2026-10-25"
-authors: [fixture]
+draft: true   # built from an internal deck; keep off public staging
 species: [poultry, dairy]
 products: [bergaapur, bergaboost, bergafat-dln2, fat-o-lip-ls]
 takeaways:

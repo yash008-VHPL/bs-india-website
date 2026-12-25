@@ -16,11 +16,6 @@ const NEWS = path.join(ROOT, 'content/news');
 const OUT = path.join(ROOT, 'src/generated');
 const withFixtures = process.env.INCLUDE_FIXTURES === '1';
 
-const readJson = f => JSON.parse(fs.readFileSync(f, 'utf8'));
-const authors = {
-  ...readJson(path.join(ROOT, 'content/authors.json')),
-  ...(withFixtures ? readJson(path.join(NEWS, '_fixtures/authors.json')) : {}),
-};
 const productsSrc = fs.readFileSync(path.join(ROOT, 'src/data/products.js'), 'utf8');
 const productIds = new Set([...productsSrc.matchAll(/\bid:'([a-z0-9-]+)'/g)].map(m => m[1]));
 const SPECIES = new Set(['poultry', 'dairy']);
@@ -75,9 +70,8 @@ for (const file of files) {
   if (!d.summary) fail(rel, 'summary is required (used as meta description)');
   else if (d.summary.length > 170) fail(rel, `summary is ${d.summary.length} chars; keep to 160`);
 
-  const a = d.authors || [];
-  if (!a.length) fail(rel, 'at least one author id is required');
-  a.forEach(id => { if (!authors[id]) fail(rel, `author "${id}" is not in content/authors.json`); });
+  // Management rule: experts stay anonymous. The byline is fixed in src/seo.js.
+  for (const k of ['author', 'authors']) if (d[k] != null) fail(rel, `remove "${k}": every article carries the team byline, never a person`);
   const species = d.species || [];
   species.forEach(s => { if (!SPECIES.has(s)) fail(rel, `species "${s}" must be poultry or dairy`); });
   const products = d.products || [];
@@ -93,7 +87,7 @@ for (const file of files) {
 
   posts.push({
     slug, title: d.title, summary: d.summary, date, updated,
-    authors: a, species, products, faq, takeaways,
+    species, products, faq, takeaways,
     image: d.image || null, readMins: Math.max(1, Math.round(words / 200)), html,
     fixture: file.includes('_fixtures'),
   });
@@ -105,9 +99,9 @@ if (errors.length) {
 }
 posts.sort((x, y) => (y.date.localeCompare(x.date)) || x.slug.localeCompare(y.slug));
 fs.mkdirSync(OUT, { recursive: true });
-fs.writeFileSync(path.join(OUT, 'news.json'), JSON.stringify({ posts, authors }, null, 1));
+fs.writeFileSync(path.join(OUT, 'news.json'), JSON.stringify({ posts }, null, 1));
 // Light index (no article bodies) for listing pages and product cross-links,
 // so the full text only loads with the article page itself.
 fs.writeFileSync(path.join(OUT, 'news-index.json'),
-  JSON.stringify({ posts: posts.map(({ html, faq, ...p }) => p), authors }, null, 1));
+  JSON.stringify({ posts: posts.map(({ html, faq, ...p }) => p) }, null, 1));
 console.log(`news: ${posts.length} post(s)${withFixtures ? ' (fixtures included)' : ''}`);

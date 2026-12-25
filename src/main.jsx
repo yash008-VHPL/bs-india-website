@@ -21,4 +21,3 @@ const render = () => {
 // page appears once, translated, instead of blank and then filled in.
 const first = loadDict(lang)
 if (first) first.then(render, render); else render()
-try { sessionStorage.removeItem('bs-chunk-reload') } catch { /* ignore */ }

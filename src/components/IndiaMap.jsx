@@ -8,7 +8,7 @@ const SEGMENT_BY_KIND = {
   company: 'company',
   dairy: 'dairy',
   poultry: 'poultry',
-  commodity: 'commodity',
+  commodity: 'feed-fats',
 };
 
 /* Theme colours (mirrors CSS custom properties) */

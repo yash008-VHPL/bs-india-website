@@ -31,7 +31,6 @@ const PAGE = {
 const routes = Object.keys(PAGE).map(r => [r, PAGE[r]]);
 PRODUCTS.forEach(p => routes.push([`/products/${p.id}`, 'ProductDetail']));
 NEWS.posts.forEach(p => routes.push([`/news/${p.slug}`, 'NewsPost']));
-Object.keys(NEWS.authors).forEach(id => routes.push([`/news/authors/${id}`, 'NewsAuthor']));
 
 // ---------------------------------------------------- per-route assets --
 // Walk the manifest from a page's source file: its CSS, and every static JS

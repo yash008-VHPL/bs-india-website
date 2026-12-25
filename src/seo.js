@@ -32,6 +32,10 @@ export const WEBSITE = {
   name: SITE_NAME, inLanguage: 'en-IN', publisher: { '@id': `${SITE}/#org` },
 };
 
+// Management rule: BSI's experts stay anonymous in public. Every article
+// carries the team byline and nothing about any individual.
+export const BYLINE = 'Berg+Schmidt India Technical Team';
+
 export const abs = p => SITE + (p === '/' ? '/' : p.replace(/\/$/, ''));
 
 export function breadcrumbs(items) {
@@ -43,7 +47,7 @@ export function breadcrumbs(items) {
   };
 }
 
-export function articleLd(post, authors) {
+export function articleLd(post) {
   return {
     '@type': 'BlogPosting',
     '@id': `${abs('/news/' + post.slug)}#article`,
@@ -54,12 +58,7 @@ export function articleLd(post, authors) {
     inLanguage: 'en-IN',
     mainEntityOfPage: abs('/news/' + post.slug),
     ...(post.image ? { image: SITE + post.image } : {}),
-    author: post.authors.map(id => ({
-      '@type': 'Person', name: authors[id].name,
-      ...(authors[id].role ? { jobTitle: authors[id].role } : {}),
-      url: abs('/news/authors/' + id),
-      worksFor: { '@id': `${SITE}/#org` },
-    })),
+    author: { '@type': 'Organization', name: BYLINE, parentOrganization: { '@id': `${SITE}/#org` } },
     publisher: { '@id': `${SITE}/#org` },
     about: post.species.map(s => ({ '@type': 'Thing', name: s === 'poultry' ? 'Poultry nutrition' : 'Dairy cattle nutrition' })),
   };
