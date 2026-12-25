@@ -69,7 +69,7 @@ function buildPrefillMessage(t, { segment, city, detail }) {
 
 export default function Contact() {
   const { t, lang } = useI18n();
-  usePageMeta(t('Contact'), t("Talk to the Berg+Schmidt India team in Pune about poultry and dairy nutrition for your operation."));
+  usePageMeta(t('Contact'), t("Talk to the Berg+Schmidt India team in Pune about poultry and dairy nutrition for your operation."), { path: '/contact' });
   const [params] = useSearchParams();
   const segment = params.get('segment');
   const city = params.get('city') || '';

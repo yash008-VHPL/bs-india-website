@@ -5,6 +5,7 @@ import { PRODUCTS, SPECIES } from '../data/products';
 import Icon from '../components/Icon';
 import './Species.css';
 import usePageMeta from '../usePageMeta';
+import { breadcrumbs } from '../seo';
 const SD = {
   poultry:{label:'Poultry',img:'https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?w=500&q=65',headline:'Optimal Nutrition for Broilers & Layers',
     intro:"India's broiler and layer industries are among the fastest-growing in the world. Our liquid feed fats and phospholipid concentrates address the most critical performance parameters - energy density, feed conversion, weight gain, egg production and gut health.",
@@ -15,7 +16,7 @@ const SD = {
 };
 export default function Species() {
   const t = useT();
-  usePageMeta(t('Species'), t("Nutritional solutions for poultry, dairy cows and buffalo in India - feed fats, phospholipids, rumen-protected nutrients and gut health."));
+  usePageMeta(t('Species'), t("Nutritional solutions for poultry, dairy cows and buffalo in India - feed fats, phospholipids, rumen-protected nutrients and gut health."), { path: '/species', jsonLd: [breadcrumbs([['Home','/'],['Species','/species']])] });
   const loc=useLocation();
   useEffect(()=>{
     if(loc.hash){const el=document.getElementById(loc.hash.slice(1));if(el)setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),100);}

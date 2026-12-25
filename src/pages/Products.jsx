@@ -4,6 +4,7 @@ import { PRODUCTS, GROUPS, SPECIES } from '../data/products';
 import Icon from '../components/Icon';
 import './Products.css';
 import usePageMeta from '../usePageMeta';
+import { breadcrumbs } from '../seo';
 
 /*
  * Products are grouped by SPECIES, not by internal business division.
@@ -11,7 +12,7 @@ import usePageMeta from '../usePageMeta';
  */
 export default function Products() {
   const t = useT();
-  usePageMeta(t('Products'), t("Feed fats, phospholipid concentrates, enzymes, probiotics, rumen-protected fats and bypass nutrients for Indian poultry and dairy."));
+  usePageMeta(t('Products'), t("Feed fats, phospholipid concentrates, enzymes, probiotics, rumen-protected fats and bypass nutrients for Indian poultry and dairy."), { path: '/products', jsonLd: [breadcrumbs([['Home','/'],['Products','/products']])] });
   const [activeGroup, setActiveGroup] = useState('all');
   const [search, setSearch] = useState('');
 
