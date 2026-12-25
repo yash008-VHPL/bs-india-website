@@ -1,3 +1,4 @@
+/* global __BUILD_YEAR__ */
 import { Link, useT } from '../i18n/I18n';
 import Logo from './Logo';
 import './Footer.css';
@@ -74,7 +75,7 @@ export default function Footer() {
       </div>
 
       <div className="footer-bottom">
-        <p>&copy; {new Date().getFullYear()} Berg+Schmidt India Pvt. Ltd. {t('All rights reserved.')}</p>
+        <p>&copy; {__BUILD_YEAR__} Berg+Schmidt India Pvt. Ltd. {t('All rights reserved.')}</p>
       </div>
     </footer>
   );

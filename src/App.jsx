@@ -1,51 +1,57 @@
 import { BrowserRouter, Routes, Route, Outlet, useLocation } from 'react-router-dom';
-import { useEffect, lazy, Suspense } from 'react';
+import { useEffect, useRef, lazy, Suspense } from 'react';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import NotFound from './components/NotFound';
 import './index.css';
 import './App.css';
-import usePageMeta from './usePageMeta';
-import { I18nProvider, Link, useT, useHreflang } from './i18n/I18n';
+import { I18nProvider, useHreflang } from './i18n/I18n';
 import { ENABLED, DEFAULT_LANG } from './i18n/langs';
 
-// Lazy load all pages - only downloaded when the user navigates to them
-const Home          = lazy(() => import('./pages/Home'));
-const Company       = lazy(() => import('./pages/Company'));
-const Products      = lazy(() => import('./pages/Products'));
-const ProductDetail = lazy(() => import('./pages/ProductDetail'));
-const Species       = lazy(() => import('./pages/Species'));
-const News          = lazy(() => import('./pages/News'));
-const Contact       = lazy(() => import('./pages/Contact'));
-const Webstore      = lazy(() => import('./pages/Webstore'));
-const Legal         = lazy(() => import('./pages/Legal'));
+/*
+ * Lazy pages. After a deploy, an open tab still holds the old chunk names,
+ * which no longer exist; the import fails and the page would go blank. One
+ * hard reload fetches the new build. The sessionStorage flag stops a loop, and
+ * is cleared only once a page chunk has loaded.
+ */
+const load = (fn) => lazy(() => fn().then((m) => {
+  try { sessionStorage.removeItem('bs-chunk-reload'); } catch { /* storage blocked */ }
+  return m;
+}, (err) => {
+  try {
+    if (typeof window !== 'undefined' && !sessionStorage.getItem('bs-chunk-reload')) {
+      sessionStorage.setItem('bs-chunk-reload', '1');
+      window.location.reload();
+      return new Promise(() => {});
+    }
+  } catch { /* storage blocked: fall through */ }
+  throw err;
+}));
 
+const PAGES = {
+  Home:          load(() => import('./pages/Home')),
+  Company:       load(() => import('./pages/Company')),
+  Products:      load(() => import('./pages/Products')),
+  ProductDetail: load(() => import('./pages/ProductDetail')),
+  Species:       load(() => import('./pages/Species')),
+  News:          load(() => import('./pages/News')),
+  NewsPost:      load(() => import('./pages/NewsPost')),
+  Contact:       load(() => import('./pages/Contact')),
+  Webstore:      load(() => import('./pages/Webstore')),
+  Legal:         load(() => import('./pages/Legal')),
+};
+const P = PAGES;
+
+// Scroll to top on navigation, but not on the first paint: with prerendered
+// HTML the reader may already be scrolling, or arrived on a #hash anchor.
 function ScrollToTop() {
   const { pathname } = useLocation();
-  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
+  const first = useRef(true);
+  useEffect(() => {
+    if (first.current) { first.current = false; return; }
+    window.scrollTo(0, 0);
+  }, [pathname]);
   return null;
-}
-
-function NotFound() {
-  const t = useT();
-  usePageMeta(t('Page Not Found'), t('That address does not exist on berg-schmidt.co.in.'));
-  return (
-    <main className="notfound-page">
-      <div className="pg-hero">
-        <div className="pg-hero-inner">
-          <h1 className="bs-mark">{t('Page Not Found')}</h1>
-          <p>{t('That address does not exist on this site.')}</p>
-        </div>
-      </div>
-      <div className="notfound-inner">
-        <p>{t('The page may have moved, or the link may be out of date. Our products, species pages and contact details are all a click away.')}</p>
-        <div className="notfound-cta">
-          <Link to="/" className="btn-primary">{t('Home')}</Link>
-          <Link to="/products" className="btn-outline">{t('Our Products')}</Link>
-          <Link to="/contact" className="btn-outline">{t('Contact Us')}</Link>
-        </div>
-      </div>
-    </main>
-  );
 }
 
 // The router must know its base when the site is built for a sub-path
@@ -78,23 +84,27 @@ function Hreflang() { useHreflang(); return null; }
 
 const pageRoutes = (
   <>
-    <Route index                element={<Home />} />
-    <Route path="company"       element={<Company />} />
-    <Route path="products"      element={<Products />} />
-    <Route path="products/:id"  element={<ProductDetail />} />
-    <Route path="species"       element={<Species />} />
-    <Route path="news"          element={<News />} />
-    <Route path="contact"       element={<Contact />} />
-    <Route path="shop"          element={<Webstore />} />
-    <Route path="imprint"       element={<Legal page="imprint" />} />
-    <Route path="privacy"       element={<Legal page="privacy" />} />
-    <Route path="*"             element={<NotFound />} />
+    <Route index                  element={<P.Home />} />
+    <Route path="company"         element={<P.Company />} />
+    <Route path="products"        element={<P.Products />} />
+    <Route path="products/:id"    element={<P.ProductDetail />} />
+    <Route path="species"         element={<P.Species />} />
+    <Route path="news"            element={<P.News />} />
+    <Route path="news/poultry"    element={<P.News species="poultry" />} />
+    <Route path="news/dairy"      element={<P.News species="dairy" />} />
+    <Route path="news/:slug"      element={<P.NewsPost />} />
+    <Route path="contact"         element={<P.Contact />} />
+    <Route path="shop"            element={<P.Webstore />} />
+    <Route path="imprint"         element={<P.Legal page="imprint" />} />
+    <Route path="privacy"         element={<P.Legal page="privacy" />} />
+    <Route path="*"               element={<NotFound />} />
   </>
 );
 
-function Layout() {
+export function Layout() {
   return (
     <div className="app-layout">
+      <ScrollToTop />
       <Routes>
         {ENABLED.filter(l => l.code !== DEFAULT_LANG).map(l => (
           <Route key={l.code} path={`/${l.code}`} element={<LangShell lang={l.code} />}>
@@ -112,7 +122,6 @@ function Layout() {
 export default function App() {
   return (
     <BrowserRouter basename={BASENAME}>
-      <ScrollToTop />
       <Layout />
     </BrowserRouter>
   );

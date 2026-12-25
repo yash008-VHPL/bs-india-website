@@ -24,7 +24,7 @@ const PAGES = {
 export default function Legal({ page }) {
   const t = useT();
   const p = PAGES[page];
-  usePageMeta(t(p.title), t(p.intro));
+  usePageMeta(t(p.title), t(p.intro), { path: `/${page}`, noindex: true });
   return (
     <main className="legal-page">
       <div className="pg-hero">

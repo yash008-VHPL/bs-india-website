@@ -11,7 +11,7 @@ import usePageMeta from '../usePageMeta';
 const SEGMENT_LABEL = {
   dairy: 'dairy nutrition products',
   poultry: 'poultry nutrition products',
-  commodity: 'feed fats and oils',
+  'feed-fats': 'feed fats and oils',
 };
 
 // FormSubmit (formsubmit.co), as on the GIIAVA sites: it emails each enquiry
@@ -69,15 +69,21 @@ function buildPrefillMessage(t, { segment, city, detail }) {
 
 export default function Contact() {
   const { t, lang } = useI18n();
-  usePageMeta(t('Contact'), t("Talk to the Berg+Schmidt India team in Pune about poultry and dairy nutrition for your operation."));
+  usePageMeta(t('Contact'), t("Talk to the Berg+Schmidt India team in Pune about poultry and dairy nutrition for your operation."), { path: '/contact' });
   const [params] = useSearchParams();
-  const segment = params.get('segment');
+  // Older links used the internal name of this segment.
+  const segment = params.get('segment') === 'commodity' ? 'feed-fats' : params.get('segment');
   const city = params.get('city') || '';
   const detail = params.get('detail') || '';
 
   const [form,setForm]=useState({name:'',company:'',email:'',phone:'',product:'',message:'',type:'enquiry',bsi_hp:''});
   const [state,setState]=useState({status:'idle',error:'',fields:[]});
   const resultRef=useRef(null);
+  // The form is in the static HTML before the script is ready. Until then it
+  // must not accept input or submit: the browser would put the enquiry in the
+  // address bar instead of sending it.
+  const [ready,setReady]=useState(false);
+  useEffect(()=>setReady(true),[]); // eslint-disable-line react-hooks/set-state-in-effect
   // Focus without letting the browser park the element under the sticky header.
   const focusCentre=el=>{ if(!el) return; el.focus({preventScroll:true}); el.scrollIntoView({block:'center',behavior:'smooth'}); };
   useEffect(()=>{ if(state.status==='sent') focusCentre(resultRef.current); },[state.status]);
@@ -163,7 +169,7 @@ export default function Contact() {
               <p><Rich text={t('Your message has reached our team. We will reply to {0} within 1 business day.')} parts={[<strong key="e">{form.email}</strong>]} /></p>
             </div>
           ):(
-            <form id="contact-form" className="ct-form" onSubmit={handleSubmit} noValidate>
+            <form id="contact-form" inert={!ready} className="ct-form" onSubmit={handleSubmit} noValidate>
               <h2>{t('Send us a message')}</h2>
               <div className="form-row">
                 <div className="fg"><label htmlFor="ct-name">{t('Full Name *')}</label><input name="name" type="text" autoComplete="name" required minLength={2} maxLength={100} value={form.name} onChange={handleChange} placeholder={t('Your name')} {...fp('name')}/>{ferr('name')}</div>
