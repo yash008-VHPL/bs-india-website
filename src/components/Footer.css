@@ -3,6 +3,26 @@
   color: rgba(255,255,255,.82);
 }
 
+/* Species strip */
+.footer-species {
+  max-width: 1248px;
+  margin: 0 auto;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  gap: 56px;
+  border-bottom: 1px solid rgba(255,255,255,.1);
+}
+.footer-species a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size:var(--fs-body);
+  color: #fff;
+  transition: color .2s;
+}
+.footer-species a:hover { color: var(--green); }
+
 .footer-inner {
   /* Same 1248/24 container as the header and the page content, so the footer
      logo sits on the same left edge as the nav logo above it. */
@@ -10,7 +30,7 @@
   margin: 0 auto;
   padding: 52px 24px 40px;
   display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  grid-template-columns: 2fr 1fr 1fr;
   gap: 40px;
   align-items: start;
 }
@@ -54,22 +74,6 @@
 }
 .footer-col ul li a:hover { color: #fff; }
 
-/* Species glyphs */
-.footer-species {
-  display: flex;
-  gap: 28px;
-}
-.footer-species a {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  font-size:var(--fs-label);
-  color: rgba(255,255,255,.65);
-  transition: color .2s;
-}
-.footer-species a:hover { color: #fff; }
-
 /* Social icons */
 .footer-social {
   display: flex;
@@ -106,13 +110,14 @@
 /* Responsive */
 @media (max-width: 1000px) {
   .footer-inner {
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns: 1fr 1fr;
     gap: 28px;
   }
   .footer-brand { grid-column: 1 / -1; flex-direction: row; gap: 32px; align-items: flex-start; }
 }
 
 @media (max-width: 600px) {
+  .footer-species { padding: 24px 16px; gap: 40px; }
   .footer-inner { grid-template-columns: 1fr 1fr; padding: 36px 16px 24px; }
   .footer-brand { flex-direction: column; gap: 16px; grid-column: 1 / -1; }
   .footer-bottom { padding: 14px 16px; }

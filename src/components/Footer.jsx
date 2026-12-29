@@ -8,6 +8,13 @@ export default function Footer() {
   const t = useT();
   return (
     <footer className="footer">
+      {/* Species strip in the style of the parent site (an.berg-schmidt.com):
+          official glyph with its label beside it, at the same sizes. */}
+      <nav className="footer-species" aria-label={t('Species')}>
+        <Link to="/species#poultry"><Icon name="poultry" style={{width:27,height:40}}/><span>{t('Poultry')}</span></Link>
+        <Link to="/species#dairy"><Icon name="dairy" style={{width:60,height:38}}/><span>{t('Dairy')}</span></Link>
+      </nav>
+
       <div className="footer-inner">
 
         {/* Brand col */}
@@ -17,15 +24,6 @@ export default function Footer() {
             <p>Berg+Schmidt India Pvt. Ltd.</p>
             <p>{t('A subsidiary of Berg+Schmidt Animal\u00a0Nutrition\u00a0Group')}</p>
             <p>{t('Pune, Maharashtra, India')}</p>
-          </div>
-        </div>
-
-        {/* Species: the official glyphs instead of product lists */}
-        <div className="footer-col">
-          <h4>{t('Species')}</h4>
-          <div className="footer-species">
-            <Link to="/species#poultry"><Icon name="poultry" size={44}/><span>{t('Poultry')}</span></Link>
-            <Link to="/species#dairy"><Icon name="dairy" size={44}/><span>{t('Dairy')}</span></Link>
           </div>
         </div>
 
