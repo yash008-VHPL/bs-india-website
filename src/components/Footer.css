@@ -2,6 +2,7 @@
   background: var(--green-dark);
   color: rgba(255,255,255,.82);
 }
+.footer :focus-visible { outline-color: #fff; }
 
 /* Species strip */
 .footer-species {
@@ -21,7 +22,7 @@
   color: #fff;
   transition: color .2s;
 }
-.footer-species a:hover { color: var(--green); }
+.footer-species a:hover { color: var(--mint-bg); }
 
 .footer-inner {
   /* Same 1248/24 container as the header and the page content, so the footer
